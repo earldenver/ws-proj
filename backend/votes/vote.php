@@ -1,7 +1,6 @@
 
 <?php
 
-// Vote endpoint: idugang, usbon, o tangtangon ang boto sa user sa usa ka comment.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

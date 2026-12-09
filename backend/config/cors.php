@@ -1,7 +1,6 @@
 
 <?php
 
-// Itugot lang ang mga nailhang frontend origins ug tubagon ang browser preflight requests.
 $origin = $_SERVER["HTTP_ORIGIN"] ?? "";
 $allowedOrigins = [
     "http://localhost:5173",

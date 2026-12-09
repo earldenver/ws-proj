@@ -1,6 +1,5 @@
 <?php
 
-// Update endpoint: i-validate ug usbon ang pangutana, apan tag-iya ra ang tugotan.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

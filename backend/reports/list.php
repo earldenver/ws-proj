@@ -1,6 +1,4 @@
 <?php
-
-// List endpoint para sa admin: kuhaa ang pinakabag-ong reports ug content preview.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

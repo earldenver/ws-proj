@@ -1,7 +1,6 @@
 
 <?php
 
-// Create endpoint: i-validate ug i-save ang comment, unya mosulay pag-notify sa tag-iya sa pangutana.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";
@@ -84,4 +83,3 @@ try {
 
     sendResponse(false, "Unable to post comment.", null, 500);
 }
-

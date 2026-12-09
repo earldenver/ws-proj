@@ -1,7 +1,6 @@
 
 <?php
 
-// Logout endpoint: limpyohan ang session ug tangtangon ang session cookie sa browser.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../helpers/auth.php";
 

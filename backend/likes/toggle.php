@@ -1,6 +1,5 @@
 <?php
 
-// Like endpoint: idugang o tangtangon ang like sa post ug ibalik ang bag-ong like count.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

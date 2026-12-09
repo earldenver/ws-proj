@@ -1,7 +1,6 @@
 
 <?php
 
-// Create endpoint: i-validate ang pangutana, i-save kini, ug patakbuhon ang opsyonal nga AI reactions/replies.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

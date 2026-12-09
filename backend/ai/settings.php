@@ -1,6 +1,4 @@
 <?php
-
-// AI settings endpoint para sa admin: basahon ang settings/logs o usbon ang AI limits ug switches.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

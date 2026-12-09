@@ -1,6 +1,4 @@
 <?php
-
-// Resolve endpoint para sa admin: markahan ang report nga resolved ug opsyonal nga tangtangon ang content.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

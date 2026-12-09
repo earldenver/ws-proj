@@ -1,7 +1,6 @@
 
 <?php
 
-// Get endpoint: kuhaa ang public profile details ug mga pangutana sa maong user.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/response.php";

@@ -1,6 +1,4 @@
 <?php
-
-// Read endpoint: markahan nga nabasa ang usa ka notification o tanan sa user.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";
