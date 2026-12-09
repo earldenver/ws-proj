@@ -1,5 +1,7 @@
 <?php
 
+// Mga helper ni para parehas ang format sa tubag ug pag-validate sa API requests.
+/** Magpadala ug JSON response nga adunay status code, dayon hunongon ang request. */
 function sendResponse($success, $message, $data = null, $status = 200)
 {
 
@@ -16,6 +18,7 @@ function sendResponse($success, $message, $data = null, $status = 200)
     exit;
 }
 
+/** Siguruhon nga ang request naggamit sa HTTP method nga gikinahanglan sa endpoint. */
 function requireMethod($method)
 {
     if (($_SERVER["REQUEST_METHOD"] ?? "") !== $method) {
@@ -24,6 +27,7 @@ function requireMethod($method)
     }
 }
 
+/** Susiha ug limpyohi ang text input; ibalik ang null kung dili valid nga UTF-8 string. */
 function sanitizeText($value)
 {
     if (!is_string($value) || !mb_check_encoding($value, "UTF-8")) {
@@ -34,6 +38,7 @@ function sanitizeText($value)
     return trim($value);
 }
 
+/** Basaha ug i-validate ang JSON body sa request, unya ibalik kini isip array. */
 function getJsonInput()
 {
     $contentType = strtolower(trim(explode(";", $_SERVER["CONTENT_TYPE"] ?? "")[0]));

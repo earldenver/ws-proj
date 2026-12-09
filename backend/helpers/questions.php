@@ -1,5 +1,7 @@
 <?php
 
+// Mga helper ni para masuta kung naa ang edited_at column ug magamit kini sa query.
+/** Susiha kausa kung naa ang edited_at column sa questions table. */
 function questionHasEditedAtColumn(PDO $pdo): bool
 {
     static $exists = null;
@@ -22,6 +24,7 @@ function questionHasEditedAtColumn(PDO $pdo): bool
     return $exists;
 }
 
+/** Ibalik ang SQL nga column expression; gamita ang NULL kung wala ang column. */
 function questionEditedAtSelect(PDO $pdo): string
 {
     return questionHasEditedAtColumn($pdo)

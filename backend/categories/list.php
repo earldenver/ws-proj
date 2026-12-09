@@ -1,4 +1,6 @@
 <?php
+
+// List endpoint: kuhaa ang categories ug ihap kung pila ka post ang naa sa matag usa.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/response.php";

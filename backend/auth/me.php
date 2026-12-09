@@ -1,6 +1,7 @@
 
 <?php
 
+// Session endpoint: susihon kung naka-login pa ug ibalik ang kasamtangang user data.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

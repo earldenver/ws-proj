@@ -1,4 +1,6 @@
 <?php
+
+// Toggle endpoint: i-save ang post sa bookmarks o tangtangon kini kung naa na didto.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

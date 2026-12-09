@@ -1,5 +1,6 @@
 <?php
 
+// Update endpoint: usbon ang bio/credentials ug opsyonal nga profile picture sa naka-login nga user.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

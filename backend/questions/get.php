@@ -1,5 +1,6 @@
 <?php
 
+// Get endpoint: kuhaa ang usa ka pangutana ug ang comments/vote details niini gamit ang ID.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

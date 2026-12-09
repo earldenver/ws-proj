@@ -1,6 +1,7 @@
 
 <?php
 
+// List endpoint: kuhaa ang mga pangutana uban sa category, author, likes, bookmarks, ug answer counts.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

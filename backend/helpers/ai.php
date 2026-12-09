@@ -1,5 +1,5 @@
 <?php
-// Template-based AI personas. Every output is attributed to a persona row (role='ai') and logged.
+// Kini nga file maoy nagdumala sa AI personas, ilang mga post/reply, ug activity logs.
 
 const AI_TOPICS = [
     "Technology" => ["Unsang teknolohiya ang pinakagamit nimo matag adlaw?", "Mas maayo ba maghimo og kaugalingong kompyuter kaysa mopalit og andam na?", "Unsaon kaha pag-usab sa intelihensiya artipisyal sa pagkat-on sa mga estudyante?"],
@@ -182,6 +182,7 @@ const AI_REPLY_FUNNY_ENDINGS = [
     ]
 ];
 
+/** Kuhaa ang mga setting nga nagkontrol sa AI feature. */
 function aiSettings(PDO $pdo): array
 {
     $stmt = $pdo->query("SELECT * FROM ai_settings WHERE id = 1");
@@ -190,9 +191,10 @@ function aiSettings(PDO $pdo): array
     return $settings ?: [];
 }
 
-// Pick an active persona, excluding recent ones so the same name never posts back-to-back.
+/** Pili ug active nga persona, nga dili balik-balikon ang mga bag-o lang gigamit. */
 function aiPickPersona(PDO $pdo, ?string $personality = null, array $excludeIds = []): ?array
 {
+    // Ayuhon ang exclude list aron positive ug walay balik-balik nga ID ra ang magamit.
     $exclude = array_values(array_unique(array_filter(array_map("intval", $excludeIds), static function ($id) {
         return $id > 0;
     })));
@@ -211,6 +213,7 @@ function aiPickPersona(PDO $pdo, ?string $personality = null, array $excludeIds 
     return $persona ?: null;
 }
 
+/** Irekord ang lihok sa persona ug i-update kung kanus-a kini kataposang gigamit. */
 function aiLog(PDO $pdo, int $personaId, string $action, ?int $questionId, string $source): void
 {
     $stmt = $pdo->prepare(
@@ -226,6 +229,7 @@ function aiLog(PDO $pdo, int $personaId, string $action, ?int $questionId, strin
     $stmt->closeCursor();
 }
 
+/** Kuhaa ang ulohan, sulod, ug category sa pangutana para magamit sa AI reply. */
 function aiQuestionDetails(PDO $pdo, int $questionId): ?array
 {
     $stmt = $pdo->prepare(
@@ -240,6 +244,7 @@ function aiQuestionDetails(PDO $pdo, int $questionId): ?array
     return $question ?: null;
 }
 
+/** Kuhaa ang pipila ka importanteng pulong sa pangutana isip topic sa tubag. */
 function aiReplyFocus(array $question): string
 {
     $translations = [
@@ -296,6 +301,7 @@ function aiReplyFocus(array $question): string
     return $focus ? implode(" ", $focus) : "imong sitwasyon";
 }
 
+/** Pilia ang category sa tubag base sa category o keywords sa pangutana. */
 function aiReplyCategory(array $question): string
 {
     $category = trim((string)($question["category"] ?? ""));
@@ -318,6 +324,7 @@ function aiReplyCategory(array $question): string
     return "General Discussion";
 }
 
+/** Ilha kung nangayo ba ang pangutana og pagtandi, paagi, rason, o tabang. */
 function aiReplyIntent(array $question): string
 {
     $text = mb_strtolower((string)$question["title"] . " " . (string)$question["content"]);
@@ -329,6 +336,7 @@ function aiReplyIntent(array $question): string
     return "general";
 }
 
+/** Paghimo og tubag gamit ang topic, category, tuyo, ug personality sa AI persona. */
 function aiBuildReply(array $question, string $personality, int $variation = 0, bool $includeFunnyComplaint = false): string
 {
     $category = aiReplyCategory($question);
@@ -373,6 +381,7 @@ function aiBuildReply(array $question, string $personality, int $variation = 0, 
     return $reply;
 }
 
+/** Idugang ang random nga AI likes/upvotes sa target, ug ibalik ang gidaghanon nga nadugang. */
 function aiAutoReactTarget(PDO $pdo, string $targetType, int $targetId, int $authorId, int $minimum, int $maximum): int
 {
     $targets = [
@@ -437,6 +446,7 @@ function aiAutoReactTarget(PDO $pdo, string $targetType, int $targetId, int $aut
     return $insertedCount;
 }
 
+/** Magdugang og AI likes sa post, pero dili molapas sa limit nga 30 ka likes. */
 function aiAutoLikePost(PDO $pdo, int $questionId): int
 {
     $stmt = $pdo->prepare("SELECT user_id FROM questions WHERE id = ?");
@@ -461,6 +471,7 @@ function aiAutoLikePost(PDO $pdo, int $questionId): int
     );
 }
 
+/** Magpili og gidaghanon sa AI upvotes base sa personality sa comment author. */
 function aiAutoUpvoteComment(PDO $pdo, int $commentId): int
 {
     $stmt = $pdo->prepare(
@@ -482,6 +493,7 @@ function aiAutoUpvoteComment(PDO $pdo, int $commentId): int
     return aiAutoReactTarget($pdo, "comment", $commentId, (int)$comment["user_id"], $minimum, $maximum);
 }
 
+/** Maghimo og AI post kung naka-enable pa ug wala pa maabot ang daily limit. */
 function aiCreatePost(PDO $pdo, string $source = "admin"): ?int
 {
     $s = aiSettings($pdo);
@@ -489,7 +501,7 @@ function aiCreatePost(PDO $pdo, string $source = "admin"): ?int
     $today = $pdo->query("SELECT COUNT(*) FROM ai_logs WHERE action='post' AND DATE(created_at)=CURDATE()")->fetchColumn();
     if ((int)$today >= (int)$s["daily_post_limit"]) return null;
 
-    // Least-used category today, and a topic not already posted.
+    // Pilia ang wala pa kaayo magamit nga category ug topic nga wala pa na-post.
     $existing = $pdo->query("SELECT title FROM questions")->fetchAll(PDO::FETCH_COLUMN);
     $cats = array_keys(AI_TOPICS);
     shuffle($cats);
@@ -520,6 +532,7 @@ function aiCreatePost(PDO $pdo, string $source = "admin"): ?int
     return null;
 }
 
+/** Maghimo og AI replies, magrekord sa matag persona, ug mosulay pag-upvote ug notify. */
 function aiAutoReply(PDO $pdo, int $questionId): int
 {
     $s = aiSettings($pdo);
@@ -531,6 +544,7 @@ function aiAutoReply(PDO $pdo, int $questionId): int
     if (!$question) return 0;
     $used = [];
     $personas = [];
+    // Pangitaa ang persona sa styles nga gihatag ug timan-i aron dili magamit pag-usab.
     $pickStyle = function (array $styles) use ($pdo, &$used): ?array {
         foreach ($styles as $style) {
             $persona = aiPickPersona($pdo, $style, $used);

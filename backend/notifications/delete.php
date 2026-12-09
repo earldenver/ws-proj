@@ -1,4 +1,6 @@
 <?php
+
+// Delete endpoint: tangtangon lang ang notification nga iya sa naka-login nga user.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

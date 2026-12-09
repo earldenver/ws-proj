@@ -1,4 +1,6 @@
 <?php
+
+// Create endpoint: modawat og report sa usa ka post o comment ug i-save ang rason.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

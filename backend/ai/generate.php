@@ -1,4 +1,6 @@
 <?php
+
+// Generate endpoint para sa admin: pugson ang AI nga mohimo og bag-ong post kung pwede pa.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

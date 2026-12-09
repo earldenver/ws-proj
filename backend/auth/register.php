@@ -1,6 +1,7 @@
 
 <?php
 
+// Registration endpoint: i-validate ang account details, i-hash ang password, ug maghimo og user account.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

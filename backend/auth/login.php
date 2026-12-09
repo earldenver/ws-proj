@@ -1,6 +1,7 @@
 
 <?php
 
+// Login endpoint: susihon ang credentials, mag-abli og session, ug maghatag og CSRF token.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

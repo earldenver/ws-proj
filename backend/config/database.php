@@ -1,6 +1,7 @@
 
 <?php
 
+// Basahon ang private DB settings ug maghimo og PDO connection para magamit sa backend endpoints.
 $config = require __DIR__ . "/secrets.php";
 
 $host = $config["host"];

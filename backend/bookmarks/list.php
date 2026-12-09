@@ -1,4 +1,6 @@
 <?php
+
+// List endpoint: kuhaa ang posts nga gi-save sa naka-login nga user, apil ang ilang counts ug details.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";

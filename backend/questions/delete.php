@@ -1,5 +1,6 @@
 <?php
 
+// Delete endpoint: susihon ang tag-iya ug tangtangon ang iyang pangutana ug konektadong comments/votes.
 require_once __DIR__ . "/../config/cors.php";
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../helpers/auth.php";
