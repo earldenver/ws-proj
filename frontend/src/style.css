@@ -469,6 +469,49 @@ select:focus {
   margin-bottom: 5px;
 }
 
+.auth-card .password-input-wrap {
+  position: relative;
+  margin-bottom: 5px;
+}
+
+.auth-card .password-input-wrap input {
+  padding-right: 48px;
+  margin-bottom: 0;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #61706a;
+}
+
+.password-toggle:hover {
+  background: #f0f2fc;
+  color: #4055a9;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #5368bc;
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .full-btn {
   width: 100%;
   margin-top: 20px;
@@ -1092,17 +1135,21 @@ body {
   align-items: center;
   justify-content: flex-start;
   gap: 16px;
-  border: 1px solid #d5c7d7;
+  border: 1px solid #288ac5;
   border-radius: 10px;
-  background: #f0effb;
-  color: #171923;
+  background: #288ac5;
+  color: #fff;
 }
 
 .welcome-logo {
   width: 130px;
   height: 84px;
   flex: 0 0 130px;
+  box-sizing: border-box;
+  padding: 5px;
   object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .welcome-copy {
@@ -1116,12 +1163,14 @@ body {
   font-size: 20px;
   line-height: 1.3;
   font-weight: 800;
+  text-shadow: 0 1px 2px rgba(12, 48, 77, 0.75);
 }
 
 .welcome-copy p {
   margin-top: 5px;
-  color: #262832;
+  color: #fff;
   font-size: 12px;
+  text-shadow: 0 1px 2px rgba(12, 48, 77, 0.75);
 }
 
 .feed-toolbar {
@@ -1217,23 +1266,98 @@ body {
   color: #4055a9;
 }
 
-.save-btn {
-  margin: 8px 0;
-  padding: 6px 10px;
-  border: 1px solid #d9deef;
-  border-radius: 7px;
-  background: #f6f7fc;
-  color: #354b9a;
-  font-size: 12px;
-  font-weight: 700;
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px;
 }
 
+.like-btn,
+.save-btn {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid #d9deef;
+  border-radius: 8px;
+  background: #f6f7fc;
+  color: #354b9a;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.like-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.like-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.like-btn.liked {
+  border-color: #efb6c1;
+  background: #fff0f2;
+  color: #c73550;
+}
+
+.like-btn:hover:not(:disabled),
 .save-btn:hover {
   background: #eaedfb;
 }
 
+.like-btn.liked:hover:not(:disabled) {
+  background: #ffe4e9;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.tab {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #d9deef;
+  border-radius: 8px;
+  background: #fff;
+  color: #354b9a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover {
+  border-color: #aebbe5;
+  background: #f0f2fc;
+}
+
 .tabs .tab.active {
+  border-color: #5368bc;
   background: #5368bc;
+  color: #fff;
+}
+
+.tab-action {
+  margin-left: auto;
+}
+
+.tab-action:hover {
+  border-color: #4055a9;
+  background: #4055a9;
+  color: #fff;
 }
 
 body.dark-theme {
@@ -1257,6 +1381,17 @@ body.dark-theme .topbar-profile {
   color: #eceef5;
 }
 
+body.dark-theme .sidebar-link:hover {
+  background: #292d3a;
+  color: #fff;
+}
+
+body.dark-theme .sidebar-link.active,
+body.dark-theme .sidebar-link.active:hover {
+  background: #5368bc;
+  color: #fff;
+}
+
 body.dark-theme .topbar-search {
   background: #292d3a;
   border-color: #45495a;
@@ -1266,14 +1401,38 @@ body.dark-theme .topbar-search input {
   color: #eceef5;
 }
 
-body.dark-theme .welcome-section {
-  background: #282940;
+body.dark-theme .tabs .tab:not(.active),
+body.dark-theme .like-btn,
+body.dark-theme .save-btn {
+  border-color: #45495a;
+  background: #292d3a;
   color: #eceef5;
-  border-color: #49435a;
+}
+
+body.dark-theme .tabs .tab:not(.active):hover,
+body.dark-theme .like-btn:hover:not(:disabled),
+body.dark-theme .save-btn:hover {
+  background: #353a4a;
+}
+
+body.dark-theme .like-btn.liked {
+  border-color: #804653;
+  background: #402832;
+  color: #ff91a4;
+}
+
+body.dark-theme .tab-action:hover {
+  background: #4055a9;
+}
+
+body.dark-theme .welcome-section {
+  background: #288ac5;
+  color: #fff;
+  border-color: #288ac5;
 }
 
 body.dark-theme .welcome-copy p {
-  color: #d7d8e2;
+  color: #fff;
 }
 
 @media (max-width: 900px) {
@@ -1369,6 +1528,14 @@ body.dark-theme .welcome-copy p {
 
   .welcome-copy p {
     font-size: 11px;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tab-action {
+    margin-left: 0;
   }
 
   .sidebar {

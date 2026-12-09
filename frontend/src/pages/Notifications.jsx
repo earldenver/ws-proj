@@ -67,10 +67,10 @@ function Notifications({ csrfToken }) {
   return (
     <main className="home-container">
       <h2>Notifications</h2>
-      <div className="tabs">
-        <button className={!unreadOnly ? 'tab active' : 'tab'} onClick={() => setUnreadOnly(false)}>All</button>
-        <button className={unreadOnly ? 'tab active' : 'tab'} onClick={() => setUnreadOnly(true)}>Unread</button>
-        <button className="tab" onClick={markAll}>Mark all as read</button>
+      <div className="tabs notification-tabs">
+        <button type="button" className={!unreadOnly ? 'tab active' : 'tab'} onClick={() => setUnreadOnly(false)}>All</button>
+        <button type="button" className={unreadOnly ? 'tab active' : 'tab'} onClick={() => setUnreadOnly(true)}>Unread</button>
+        <button type="button" className="tab tab-action" onClick={markAll}>Mark all as read</button>
       </div>
       {error && <div className="empty-state" role="alert"><p>{error}</p></div>}
       {!error && shown.length === 0 && (

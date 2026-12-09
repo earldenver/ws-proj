@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { registerUser } from '../../api.js'
+import PasswordInput from '../components/PasswordInput'
 
 function Register({ setUser, setCsrfToken }) {
 
@@ -120,12 +121,13 @@ function Register({ setUser, setCsrfToken }) {
           required
         />
 
-        <label>Password</label>
+        <label htmlFor="register-password">Password</label>
 
-        <input
+        <PasswordInput
+          id="register-password"
           name="password"
-          type="password"
           placeholder="At least 8 characters"
+          autoComplete="new-password"
           value={form.password}
           onChange={handleChange}
           minLength={8}
@@ -133,12 +135,13 @@ function Register({ setUser, setCsrfToken }) {
           required
         />
 
-        <label>Confirm Password</label>
+        <label htmlFor="confirm-password">Confirm Password</label>
 
-        <input
+        <PasswordInput
+          id="confirm-password"
           name="confirmPassword"
-          type="password"
           placeholder="Confirm your password"
+          autoComplete="new-password"
           value={form.confirmPassword}
           onChange={handleChange}
           required

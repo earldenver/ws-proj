@@ -37,10 +37,10 @@ function LikeButton({ targetType, targetId, initialLikeCount, initialLiked, user
       onClick={handleToggle}
       disabled={!user || pending}
       aria-pressed={liked}
+      aria-label={user ? `${liked ? 'Unlike' : 'Like'} post (${likeCount} likes)` : 'Log in to like'}
       title={user ? (liked ? 'Unlike' : 'Like') : 'Log in to like'}
     >
-      <span aria-hidden="true">♥</span>
-      <span>{liked ? 'Liked' : 'Like'}</span>
+      <span className="like-icon" aria-hidden="true">{liked ? '♥' : '♡'}</span>
       <span className="like-count">{likeCount}</span>
     </button>
   )

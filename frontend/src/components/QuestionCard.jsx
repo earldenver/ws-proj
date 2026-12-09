@@ -65,24 +65,26 @@ function QuestionCard({ question, user, csrfToken, onUnsave }) {
         {question.description}
       </p>
 
-      <LikeButton
-        targetType="post"
-        targetId={question.id}
-        initialLikeCount={question.like_count}
-        initialLiked={question.liked}
-        user={user}
-        csrfToken={csrfToken}
-      />
-      {user && (
-        <button
-          type="button"
-          className="save-btn"
-          onClick={handleBookmark}
-          aria-pressed={bookmarked}
-        >
-          {bookmarked ? 'Saved' : 'Save'}
-        </button>
-      )}
+      <div className="post-actions">
+        <LikeButton
+          targetType="post"
+          targetId={question.id}
+          initialLikeCount={question.like_count}
+          initialLiked={question.liked}
+          user={user}
+          csrfToken={csrfToken}
+        />
+        {user && (
+          <button
+            type="button"
+            className="save-btn"
+            onClick={handleBookmark}
+            aria-pressed={bookmarked}
+          >
+            {bookmarked ? 'Saved' : 'Save'}
+          </button>
+        )}
+      </div>
 
       <div className="question-footer">
         <Link to={`/question/${question.id}`}>

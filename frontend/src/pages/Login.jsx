@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { loginUser } from '../../api.js'
+import PasswordInput from '../components/PasswordInput'
 
 function Login({ setUser, setCsrfToken }) {
 
@@ -59,11 +60,12 @@ function Login({ setUser, setCsrfToken }) {
           required
         />
 
-        <label>Password</label>
+        <label htmlFor="login-password">Password</label>
 
-        <input
-          type="password"
+        <PasswordInput
+          id="login-password"
           placeholder="Enter your password"
+          autoComplete="current-password"
           value={password}
           onChange={e => setPassword(e.target.value)}
           required
